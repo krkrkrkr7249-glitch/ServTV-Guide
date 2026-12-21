@@ -847,7 +847,7 @@
       <p>اختر نوع جهازك بالأسفل واتبع الخطوات البسيطة لتشغيل التطبيق بأعلى جودة وبدون تقطيع خلال دقيقتين فقط.</p>
       <div class="hero-cta-row">
         <a href="#guideStart" class="btn btn-primary">⚡ ابدأ التثبيت الآن</a>
-        <button class="btn btn-gold" onclick="requestFreeTrial()">🎁 تجربة مجانية 3 ساعات</button>
+        <button class="btn btn-gold" onclick="requestFreeTrial()">🎁 تجربة مجانية ساعة وحدة</button>
       </div>
     </section>
 
@@ -1108,7 +1108,7 @@
     <section class="trial-card">
       <div>
         <div style="font-size:16px;font-weight:900;color:#ffffff;margin-bottom:3px;">🎁 ودّك تجرّب قبل ما تشترك؟</div>
-        <div style="font-size:12.5px;color:#fde68a;font-weight:700;">احصل على تجربة مجانية كاملة لمدة 3 ساعات فوراً عبر واتساب</div>
+        <div style="font-size:12.5px;color:#fde68a;font-weight:700;">احصل على تجربة مجانية كاملة لمدة ساعة وحدة فوراً عبر واتساب</div>
       </div>
       <button class="btn btn-gold" onclick="requestFreeTrial()">اطلب التجربة الآن</button>
     </section>
@@ -1139,7 +1139,7 @@
             <span class="faq-arrow">▼</span>
           </button>
           <div class="faq-a">
-            بمجرد اختيار باقتك أو طلب <b>التجربة المجانية لمدة 3 ساعات</b> عبر زر الواتساب بالأعلى، نرسل لك بيانات دخولك الجاهزة خلال دقائق.
+            بمجرد اختيار باقتك أو طلب <b>التجربة المجانية لمدة ساعة وحدة</b> عبر زر الواتساب بالأعلى، نرسل لك بيانات دخولك الجاهزة خلال دقائق.
           </div>
         </div>
 
@@ -1188,10 +1188,10 @@
       tv_downloader_code: "4322213",
       var_player_appstore: "https://apps.apple.com/search?term=VAR+Player",
 
-      // ضع روابطك المباشرة هنا (أو داخل movies.json)، وإذا تركتها فارغة يحوّل العميل تلقائياً لطلب الرابط من المتجر
+      // روابط التحميل المباشرة داخل نفس مستودع ServTV-Guide (ارفع ServTV.ipa و ServTV.apk بجانب index.html)
       plus_store_url: "",
-      ipa_download_url: "",
-      android_apk_url: ""
+      ipa_download_url: "https://krkrkrkr7249-glitch.github.io/ServTV-Guide/ServTV.ipa",
+      android_apk_url: "https://krkrkrkr7249-glitch.github.io/ServTV-Guide/ServTV.apk"
     };
 
     const DEFAULT_PLANS = [
@@ -1204,9 +1204,9 @@
     let storeInfo = {
       app_name: "ServTV",
       app_badge: "متجر سيرف لتطبيقات البلس",
-      whatsapp_number: "",
-      telegram_user: "",
-      telegram_channel: "",
+      whatsapp_number: "0533715797",
+      telegram_user: "serv_store",
+      telegram_channel: "serv_store",
       pricing_plans: DEFAULT_PLANS
     };
 
@@ -1298,7 +1298,7 @@
     }
 
     function requestFreeTrial() {
-      openSupportChat(`السلام عليكم، أرغب في الحصول على تجربة مجانية لمدة 3 ساعات لتطبيق ${storeInfo.app_name || "ServTV"}`);
+      openSupportChat(`السلام عليكم، أرغب في الحصول على تجربة مجانية لمدة ساعة وحدة لتطبيق ${storeInfo.app_name || "ServTV"}`);
     }
 
     function orderPlan(planTitle, planPrice) {
@@ -1315,11 +1315,22 @@
       }
     }
 
+    function triggerDirectDownload(url, filename) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`📥 جاري تحميل ${filename}...`);
+    }
+
     function downloadIpaFile() {
       haptic();
       const url = (storeInfo.ipa_download_url || GUIDE_CONFIG.ipa_download_url || "").trim();
-      if (url && url.startsWith("http")) {
-        window.open(url, "_blank");
+      if (url && (url.startsWith("http") || url.startsWith("./"))) {
+        triggerDirectDownload(url, "ServTV.ipa");
       } else {
         openSupportChat("السلام عليكم، أرجو إرسال رابط تحميل ملف ServTV.ipa للآيفون");
       }
@@ -1328,8 +1339,8 @@
     function downloadAndroidApk() {
       haptic();
       const url = (storeInfo.android_apk_url || GUIDE_CONFIG.android_apk_url || "").trim();
-      if (url && url.startsWith("http")) {
-        window.open(url, "_blank");
+      if (url && (url.startsWith("http") || url.startsWith("./"))) {
+        triggerDirectDownload(url, "ServTV.apk");
       } else {
         openSupportChat("السلام عليكم، أرجو إرسال رابط تحميل تطبيق ServTV للأندرويد (APK)");
       }
