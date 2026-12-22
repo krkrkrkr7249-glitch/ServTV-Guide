@@ -355,14 +355,20 @@
 
     .device-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
       background: rgba(7, 18, 13, 0.9);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 6px;
       margin-bottom: 18px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 440px) {
+      .device-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     .dev-tab {
@@ -841,7 +847,7 @@
       <div class="hero-emblem"><img src="data:image/jpeg;base64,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" alt="SERV" /></div>
       <div class="hero-pill">
         <span class="live-dot"></span>
-        <span>أفلام 4K • مسلسلات • مباريات مباشرة</span>
+        <span>أفلام 8K و 4K • مسلسلات • مباريات مباشرة</span>
       </div>
       <h1>دليل تحميل وتشغيل ServTV</h1>
       <p>اختر نوع جهازك بالأسفل واتبع الخطوات البسيطة لتشغيل التطبيق بأعلى جودة وبدون تقطيع خلال دقيقتين فقط.</p>
@@ -869,6 +875,11 @@
           <span class="dev-ico">📺</span>
           <span class="dev-name">الشاشات</span>
           <span class="dev-sub">Android / Google TV</span>
+        </button>
+        <button class="dev-tab" id="tab-pc" onclick="switchDevice('pc')">
+          <span class="dev-ico">💻</span>
+          <span class="dev-name">الكمبيوتر</span>
+          <span class="dev-sub">Windows / Mac</span>
         </button>
       </div>
 
@@ -1102,6 +1113,96 @@
           </div>
         </div>
       </div>
+
+      <!-- ==================== تبويب الكمبيوتر واللابتوب (PC / Mac) ==================== -->
+      <div class="guide-panel" id="panel-pc">
+
+        <!-- الخيار الأول: تطبيق ServTV الأصلي لويندوز -->
+        <div class="option-card recommended">
+          <div class="opt-head">
+            <div>
+              <h2 class="opt-title">الخيار 1: تطبيق ServTV الرسمي لويندوز</h2>
+              <p class="opt-desc">تطبيق متكامل للبي سي واللابتوب بمشغّل VLC مدمج لأفلام 8K و 4K بدون تقطيع</p>
+            </div>
+            <span class="opt-badge gold">⭐ الموصى به لويندوز</span>
+          </div>
+
+          <div class="feature-pills">
+            <span class="f-pill">🎬 مشغّل 8K &amp; 4K مدمج</span>
+            <span class="f-pill">💬 تحكم كامل بالترجمة والصوت</span>
+            <span class="f-pill">⌨️ اختصارات كيبورد وسرعة عرض</span>
+            <span class="f-pill">🔑 دخول بيوزر وباسورد فقط</span>
+          </div>
+
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num gold">1</div>
+              <div class="step-content">
+                <strong>حمّل ملف التثبيت (ServTV-Setup.exe)</strong>
+                <p>اضغط على زر التحميل المباشر بالأسفل لتنزيل نسخة ويندوز الرسمية (Windows 10 / 11 — 64-bit).</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num gold">2</div>
+              <div class="step-content">
+                <strong>شغّل المثبّت وتجاوز تنبيه ويندوز</strong>
+                <p>افتح ملف <b>ServTV-Setup.exe</b>. إذا ظهرت شاشة حماية ويندوز الزرقاء اضغط <b>مزيد من المعلومات (More info)</b> ثم <b>التشغيل على أي حال (Run anyway)</b> وأكمل التثبيت بضغطتين لتظهر أيقونة <b>ServTV</b> على سطح المكتب.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num gold">3</div>
+              <div class="step-content">
+                <strong>سجّل الدخول واستمتع بالمشاهدة</strong>
+                <p>افتح التطبيق من سطح المكتب، أدخل <b>اسم المستخدم وكلمة المرور</b> فقط، وستعمل جميع الأفلام والقنوات والمباريات مباشرة بالمشغّل المدمج.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-gold btn-block" id="btnDownloadWin" onclick="downloadWindowsExe()">
+            📥 تحميل تطبيق ServTV لويندوز (ServTV-Setup.exe)
+          </button>
+
+          <div class="note-box">
+            ⌨️ <b>اختصارات سريعة داخل مشغّل الكمبيوتر:</b> زر <b>Space</b> للإيقاف والتشغيل • الأسهم <b>← / →</b> للتقديم والترجيع 10 ثوانٍ • الأسهم <b>↑ / ↓</b> للصوت • زر <b>F</b> أو دبل كليك لملء الشاشة • زر <b>Esc</b> للإغلاق.
+          </div>
+        </div>
+
+        <!-- الخيار الثاني: أجهزة الماك (Mac) أو المشغّلات الخارجية -->
+        <div class="option-card">
+          <div class="opt-head">
+            <div>
+              <h2 class="opt-title">الخيار 2: أجهزة Mac أو مشغّل خارجي</h2>
+              <p class="opt-desc">لمستخدمي MacBook أو من يفضّل التشغيل عبر SFVIP Player / IPTV Smarters</p>
+            </div>
+            <span class="opt-badge emerald">Mac / بديل خفيف</span>
+          </div>
+
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>على أجهزة Mac (M1 / M2 / M3 / M4)</strong>
+                <p>حمّل تطبيق <b>VAR Player</b> من متجر App Store وأدخل الكود <b>0001</b> ثم بيانات اشتراكك والهوست بالأسفل.</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>بديل خفيف لويندوز (SFVIP Player)</strong>
+                <p>يمكنك تشغيل اشتراكك عبر <b>SFVIP Player</b> أو <b>IPTV Smarters Pro</b> باختيار دخول <b>Xtream Codes</b> وإدخال الهوست التالي مع اليوزر والباسورد:</p>
+                <div class="copy-box">
+                  <div class="copy-meta">
+                    <span class="copy-label">رابط الهوست (Host / URL)</span>
+                    <span class="copy-value" id="pcHostText">http://servtv.xyz</span>
+                  </div>
+                  <button class="copy-btn" onclick="copyText(GUIDE_CONFIG.serv_host, 'رابط الهوست')">نسخ الهوست</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <!-- بطاقة التجربة المجانية 3 ساعات -->
@@ -1191,7 +1292,8 @@
       // روابط التحميل المباشرة داخل نفس مستودع ServTV-Guide (ارفع ServTV.ipa و ServTV.apk بجانب index.html)
       plus_store_url: "",
       ipa_download_url: "https://krkrkrkr7249-glitch.github.io/ServTV-Guide/ServTV.ipa",
-      android_apk_url: "https://krkrkrkr7249-glitch.github.io/ServTV-Guide/ServTV.apk"
+      android_apk_url: "https://krkrkrkr7249-glitch.github.io/ServTV-Guide/ServTV.apk",
+      windows_exe_url: "https://github.com/krkrkrkr7249-glitch/ServTV-Windows/releases/latest/download/ServTV-Setup.exe"
     };
 
     const DEFAULT_PLANS = [
@@ -1254,7 +1356,7 @@
 
     function switchDevice(dev) {
       haptic();
-      ["ios", "android", "tv"].forEach(d => {
+      ["ios", "android", "tv", "pc"].forEach(d => {
         document.getElementById("tab-" + d)?.classList.toggle("active", d === dev);
         document.getElementById("panel-" + d)?.classList.toggle("active", d === dev);
       });
@@ -1346,6 +1448,16 @@
       }
     }
 
+    function downloadWindowsExe() {
+      haptic();
+      const url = (storeInfo.windows_exe_url || GUIDE_CONFIG.windows_exe_url || "").trim();
+      if (url && (url.startsWith("http") || url.startsWith("./"))) {
+        triggerDirectDownload(url, "ServTV-Setup.exe");
+      } else {
+        openSupportChat("السلام عليكم، أرجو إرسال رابط تحميل تطبيق ServTV للكمبيوتر (ويندوز)");
+      }
+    }
+
     function escHtml(s) {
       return String(s || "")
         .replace(/&/g, "&amp;")
@@ -1379,6 +1491,8 @@
       document.getElementById("iosHostText").textContent = GUIDE_CONFIG.serv_host;
       document.getElementById("androidHostText").textContent = GUIDE_CONFIG.serv_host;
       document.getElementById("tvHostText").textContent = GUIDE_CONFIG.serv_host;
+      const pcHost = document.getElementById("pcHostText");
+      if (pcHost) pcHost.textContent = GUIDE_CONFIG.serv_host;
       const varLink = document.getElementById("btnVarAppStore");
       if (varLink) varLink.href = GUIDE_CONFIG.var_player_appstore;
     }
@@ -1403,10 +1517,15 @@
     // اكتشاف نوع جهاز الزائر تلقائياً لفتح التبويب المناسب له مباشرة
     (function detectInitialDevice() {
       const ua = navigator.userAgent || "";
+      const isIPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
       if (/Android TV|GoogleTV|AFT|BRAVIA|SmartTV/i.test(ua)) {
         switchDevice("tv");
       } else if (/Android/i.test(ua)) {
         switchDevice("android");
+      } else if (/iPhone|iPad|iPod/i.test(ua) || isIPadOS) {
+        switchDevice("ios");
+      } else if (/Windows|Macintosh|Linux/i.test(ua)) {
+        switchDevice("pc");
       } else {
         switchDevice("ios");
       }
